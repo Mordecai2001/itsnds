@@ -1,8 +1,10 @@
-"""Write the four camera-ready appendix tables: Table 12 (sample-based baselines, Appendix L),
+"""Write the four camera-ready appendix tables: Table 12 (sample-based baselines on the CLE and
+agent-based checks, Appendix L),
 Table 15 (running time, Appendix Q), Table 16 (unknown seed and parameters, Appendix R) and
 Table 17 (other horizons, Appendix S).
 
-Reads outputs_table/rebuttal_{baselines,uncertainty,horizons,runtime}.json and writes
+Reads outputs_table/rebuttal_{baselines,uncertainty,horizons,runtime}.json and
+outputs_table/agent_baselines.json, and writes
 tab_samplebased.tex, tab_runtime.tex, tab_uncertainty.tex and tab_horizons.tex into the folder
 given on the command line (default outputs_table/). Only formats numbers, so it is a document
 build, not an experiment.
@@ -40,33 +42,40 @@ def header(groups, sub="$B{=}4$ & $B{=}8$"):
 
 def tab_samplebased(out):
     r = json.load(open(SRC / "rebuttal_baselines.json"))
+    a = json.load(open(SRC / "agent_baselines.json"))
     cols = [("Greedy-CMI", None, None), ("Sample, $M{=}50$", "n1", "50"), ("Sample, $M{=}200$", "n1", "200"),
             ("Sample, $M{=}1000$", "n1", "1000"), ("Sample, $M{=}10^4$", "n1", "10000"),
             ("GreedyMI, $T{=}1000$", "n2", "T1000_b2_q10"), ("GreedyMI, $T{=}10^4$", "n2", "T10000_b2_q10")]
     head, rules, sub = header([c[0] for c in cols])
     lines = [r"\begin{table*}[t]", r"\centering",
-             r"\caption{Selecting sensors from simulated trajectories instead of the Lyapunov covariance, on the CLE check "
-             r"of Table~\ref{tab:validation_cle_full}. Each entry is the fraction of $\mathrm{Var}(Z)$ left unexplained by "
-             r"the best linear predictor of $Z$ from a method's sensors, fitted on $10{,}000$ CLE trajectories and scored on "
-             r"$10{,}000$ independent ones. \textsc{Greedy-CMI} uses the Lyapunov covariance and is rescored on the same "
-             r"trajectories as the other columns, which differ from those of Table~\ref{tab:validation_cle_full} by "
-             r"simulation noise of at most 0.01. Sample runs \textsc{Greedy-CMI} on the sample covariance of $M$ simulated "
-             r"trajectories. GreedyMI is the algorithm of Mishra et al.~\cite{mishra2026information} on node states split "
-             r"at their medians, with $Z$ in 10 bins, from $T$ trajectories. The sampled columns are means over 2 to 20 "
-             r"independent draws of the trajectories. Lower is better, and the best entry at each budget is in bold, ties "
+             r"\caption{Selecting sensors from simulated trajectories instead of the Lyapunov covariance, on both out-of-model "
+             r"checks. Each entry is the fraction of $\mathrm{Var}(Z)$ left unexplained by the best linear predictor of $Z$ "
+             r"from a method's sensors, fitted on $10{,}000$ simulations of the check and scored on $10{,}000$ independent "
+             r"ones. \textsc{Greedy-CMI} uses the Lyapunov covariance. Sample runs \textsc{Greedy-CMI} on the sample "
+             r"covariance of $M$ simulated CLE trajectories. GreedyMI is the algorithm of Mishra et "
+             r"al.~\cite{mishra2026information} on node states split at their medians, with $Z$ in 10 bins, from $T$ CLE "
+             r"trajectories. The sampled columns are means over 2 to 20 independent draws of the trajectories, and both "
+             r"halves score the same sensor sets. The \textsc{Greedy-CMI} columns are rescored on the same simulations as the "
+             r"others and differ from Tables~\ref{tab:validation_cle_full} and~\ref{tab:validation_abm} by simulation noise "
+             r"of at most 0.01 (CLE) and 0.02 (agents). Lower is better, and the best entry at each budget is in bold, ties "
              r"included.}",
              r"\label{tab:samplebased}", r"\footnotesize", r"\setlength{\tabcolsep}{2.6pt}",
              r"\begin{tabular}{lr" + "rr" * len(cols) + "}", r"\toprule",
              r"& & " + head + r" \\", rules, r"System & $K$ & " + sub + r" \\", r"\midrule"]
-    for key, name in NETS:
-        n = r[key]
-        per_b = {}
-        for B in BS:
-            vals = [n["paper_methods"][B]["greedy"]["nmse_refit"] if kind is None else n[kind][k][B]["nmse_refit"]["mean"]
-                    for _, kind, k in cols]
-            per_b[B] = bold_min(vals)
-        cells = [f"{a} & {b}" for a, b in zip(per_b["4"], per_b["8"])]
-        lines.append(f"{name} & {n['K']} & " + " & ".join(cells) + r" \\")
+    span = 2 + 2 * len(cols)
+    for panel, data, sampled in (("CLE check", r, lambda n: n), ("Agent-based check", a, lambda n: n["cle_selected"])):
+        if panel != "CLE check":
+            lines.append(r"\midrule")
+        lines.append(rf"\multicolumn{{{span}}}{{l}}{{\textit{{{panel}}}}} \\")
+        for key, name in NETS:
+            n = data[key]
+            per_b = {}
+            for B in BS:
+                vals = [n["paper_methods"][B]["greedy"]["nmse_refit"] if kind is None
+                        else sampled(n)[kind][k][B]["nmse_refit"]["mean"] for _, kind, k in cols]
+                per_b[B] = bold_min(vals)
+            cells = [f"{x} & {y}" for x, y in zip(per_b["4"], per_b["8"])]
+            lines.append(f"{name} & {n['K']} & " + " & ".join(cells) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
     (out / "tab_samplebased.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

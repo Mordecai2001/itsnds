@@ -12,9 +12,9 @@ also imports `scienceplots`, and `LAKES/make_lake_csv_from_lakebed.py` needs `py
 | --- | --- | --- |
 | `SYNTHETIC/SEIR/synthetic.py` | synthetic metapopulation network, SIR + Lyapunov ODE, Greedy-CMI and baselines. Writes Figure 2 (`SYNTHETIC/SEIR/outputs/mi_mmse_col.pdf`, one column with square panels) and the E1 sweeps of Table 1 (`SYNTHETIC/SEIR/outputs/placement.json`) next to itself, wherever it is run from | E1 |
 | `EPIDEMIC/real.py`, `EPIDEMIC/run_real_all.py` | Facebook and FRED county mobility for GA, IA and TX, Lyapunov covariance, MI and MMSE sweeps. The Facebook matrix is rescaled to the total flux of the FRED matrix of the same state (`build_real(..., facebook_flux="match_fred")`, the default) | E2 |
-| `greedy_rank1.py` | Greedy-CMI: Algorithm 1 with unit costs, the setting of every experiment, with the O(K^2)-per-iteration rank-one update of Section 5. It returns fewer than B nodes only if every remaining node has zero posterior variance. Used by `SYNTHETIC/SEIR/synthetic.py` (and through it `EPIDEMIC/real.py`), `SYNTHETIC/LV/synthetic_lv.py`, `validation_cle.py`, `theory_gamma.py`, `runtime.py`, `LAKES/heldout/lake_heldout_eval.py`, the `rebuttal_*.py` scripts, and every script that takes its greedy from one of these. Three scripts keep their own greedy loop: `SYNTHETIC/SEIR/ncov_eval.py` (the downstream-MI figure of Appendix F), and `LAKES/ncov_eval_lakes.py` with `LAKES/lake_paper.py`, which use the per-candidate Schur-complement form of Appendix D (the same choices with unit costs) | all |
+| `greedy_rank1.py` | Greedy-CMI: Algorithm 1 with unit costs, the setting of every experiment, with the O(K^2)-per-iteration rank-one update of Section 5. It returns fewer than B nodes only if every remaining node has zero posterior variance. Used by `SYNTHETIC/SEIR/synthetic.py` (and through it `EPIDEMIC/real.py`), `SYNTHETIC/LV/synthetic_lv.py`, `validation_cle.py`, `theory_gamma.py`, `runtime.py`, `LAKES/heldout/lake_heldout_eval.py`, the `rebuttal_*.py` scripts, and every script that takes its greedy from one of these. `SYNTHETIC/SEIR/ncov_eval.py` uses it for the downstream-MI figure of Appendix F. Two scripts keep their own greedy loop, `LAKES/ncov_eval_lakes.py` and `LAKES/lake_paper.py`, in the per-candidate Schur-complement form of Appendix D (the same choices with unit costs) | all |
 | `SYNTHETIC/SEIR/ncov.py` | G-NCovE model and training. Its evaluation block prints the numbers of the estimator comparison in Appendix F (Table 5): for each K, the relative Frobenius error of G-NCovE, the sample covariance and Ledoit-Wolf for M in {25, 50, 100, 200, 500} samples, against a CLE reference covariance from 20,000 trajectories (`output_ncov/covariances/gt_cov_K*.npy`) | Appendix F |
-| `SYNTHETIC/SEIR/ncov_eval.py` | covariance fidelity, inference time and downstream MI of the covariance estimators (the figures of Appendix F), from the cached results in `output_ncov/results/` | Appendix F |
+| `SYNTHETIC/SEIR/ncov_eval.py` | covariance fidelity, inference time and downstream MI of the covariance estimators (the figures of Appendix F), from the cached results in `output_ncov/results/`. The downstream figure runs Greedy-CMI for I(X_A; Z) with each estimate (`exp3_itsnds_*.pt`). `--objective krause` gives an earlier version on the spatial MI of Krause et al. (`exp3_mi_*.pt`) | Appendix F |
 | `SYNTHETIC/SEIR/diag_structure_vs_frobenius.py` | diagnostic: splits each estimator's error into raw, correlation-matrix and off-diagonal parts, to explain why lower Frobenius error need not give better placements | not in the paper |
 | `EPIDEMIC/robustness_real.py` | E2 repeated with five seed counties and three horizons on all six county networks (`outputs_table/robustness_real.json`, about five minutes) | E2, appendix |
 | `SYNTHETIC/LV/lv_holdout.py` | Lotka-Volterra sensors rescored on 10,000 fresh trajectories (`outputs_lv/paper/lv_holdout.json`) | E3, appendix |
@@ -38,13 +38,14 @@ also imports `scienceplots`, and `LAKES/make_lake_csv_from_lakebed.py` needs `py
 | `theory_gamma.py` | the eigenvalue bound of Theorem 6.2 and Greedy-CMI against the exhaustive optimum (appendix table) | Section 6, appendix |
 | `runtime.py` | wall-clock time of the Lyapunov ODE and of Greedy-CMI quoted in the complexity paragraph (`outputs_table/runtime.json`, machine-dependent) | Section 5 |
 | `theory_eps.py` | the relative spectral error eps of Section 6.3 for the Lyapunov covariance against 10,000 CLE trajectories and for the 50-day lake samples (`outputs_table/theory_eps.json`) | Section 6 |
-| `rebuttal_baselines.py` | Table 12: sensors chosen from simulated trajectories, by Greedy-CMI on the sample covariance of M CLE trajectories and by the GreedyMI algorithm of Mishra et al. (plug-in entropy on discretized states), scored like Table 2 (`outputs_table/rebuttal_baselines.json`, GPU) | Appendix L |
+| `rebuttal_baselines.py` | Table 12, CLE check: sensors chosen from simulated trajectories, by Greedy-CMI on the sample covariance of M CLE trajectories and by the GreedyMI algorithm of Mishra et al. (plug-in entropy on discretized states), scored like Table 2 (`outputs_table/rebuttal_baselines.json`, GPU) | Appendix L |
+| `agent_baselines.py` | Table 12, agent-based check: the sensor sets of `rebuttal_baselines.json` scored on the agent simulation of Table 11, and the same two algorithms run on agent simulations (`outputs_table/agent_baselines.json`, GPU, under a minute). `--summary` prints the averages that Appendix L quotes | Appendix L |
 | `rebuttal_baselines_summary.py` | the averages that Appendix L and E2 quote, from `rebuttal_baselines.json` | Appendix L |
 | `rebuttal_runtime.py` | Table 15: end-to-end time of the Lyapunov ODE (dense and sparse Jacobian) and Greedy-CMI for K = 50 to 2000, and of 1,000 CLE trajectories on a GPU (`outputs_table/rebuttal_runtime.json`, machine-dependent) | Appendix Q |
 | `rebuttal_uncertainty.py` | Table 16: unknown seed county and infection rate, with Greedy-CMI on the mixture covariance of the law of total covariance (`outputs_table/rebuttal_uncertainty.json`, GPU) | Appendix R |
 | `rebuttal_horizons.py` | Table 17: sets chosen at t* = 30 and read at t = 20 to 40, and the multi-horizon greedy (`outputs_table/rebuttal_horizons.json`, GPU) | Appendix S |
 | `rebuttal_n3n5_summary.py` | the numbers that Appendices R and S quote, from `rebuttal_uncertainty.json` and `rebuttal_horizons.json` | Appendices R and S |
-| `rebuttal_tables.py` | Tables 12, 15, 16 and 17 as LaTeX, from the four `rebuttal_*.json` files | Appendices L, Q, R and S |
+| `rebuttal_tables.py` | Tables 12, 15, 16 and 17 as LaTeX, from the four `rebuttal_*.json` files and `agent_baselines.json` | Appendices L, Q, R and S |
 | `fig_systems.py` | Figure 3, from the placement JSON files of E2 (Texas, Facebook), E3 and E4 (`outputs_fig/fig_systems.pdf`) | E2 to E4 |
 | `figstyle.py` | shared figure style | all |
 | `data/` | county-level mobility matrices, and Iowa county shapes with 2019 populations (U.S. Census Bureau) | E2, Figure 1 |
@@ -111,7 +112,9 @@ python EPIDEMIC/covid_cases.py --data <path to time_series_covid19_confirmed_US.
 python rebuttal_tables.py                   # Tables 12, 15, 16 and 17 from the shipped json, into outputs_table/
 python rebuttal_baselines_summary.py        # numbers quoted in Appendix L, from the shipped json
 python rebuttal_n3n5_summary.py             # numbers quoted in Appendices R and S, from the shipped json
-python rebuttal_baselines.py                # recompute Table 12 (GPU)
+python agent_baselines.py --summary         # numbers quoted in Appendix L for the agents, from the shipped json
+python rebuttal_baselines.py                # recompute Table 12, CLE check (GPU)
+python agent_baselines.py                   # recompute Table 12, agent-based check (GPU, after rebuttal_baselines.py)
 python rebuttal_uncertainty.py              # recompute Table 16 (GPU)
 python rebuttal_horizons.py                 # recompute Table 17 (GPU)
 python rebuttal_runtime.py                  # recompute Table 15 (machine-dependent, set OMP_NUM_THREADS)
@@ -129,8 +132,8 @@ The Lyapunov covariances, the greedy selections and every number computed from t
 are deterministic. Results that depend on simulation on a GPU (the CLE and agent-based
 trajectories, and G-NCovE training) reproduce up to simulation noise: random streams and
 floating-point reductions differ across GPU models and library versions, so a rerun can differ
-from the shipped JSON files and the paper in the last reported digit (in our reruns, by at most
-about 0.02 in the share of Var(Z) left unexplained). Running times depend on the machine.
+from the shipped JSON files and the paper in the last reported digits (between two of our
+agent-based runs, by 0.007 on average and at most 0.04 in the share of Var(Z) left unexplained). Running times depend on the machine.
 
 ## Data
 

@@ -45,6 +45,7 @@ os.makedirs(RESULTS_DIR, exist_ok=True)
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 import figstyle as fs
+from greedy_rank1 import greedy_rank1
 
 fs.use()
 
@@ -372,9 +373,29 @@ def greedy_cmi(cov, budget):
         history.append(list(A))
     return history
 
+def mi_target(cov, A, w):
+    r"""I(X_A; Z) for Z = w^T X under a Gaussian with covariance `cov` (Eq. 9 of the paper):
+    0.5 * log(Var(Z) / Var(Z | X_A))."""
+    A = list(A)
+    if not A:
+        return 0.0
+    vz = float(w @ cov @ w)
+    u = cov[A] @ w                                   # Cov(X_A, Z)
+    post = vz - float(u @ np.linalg.solve(cov[np.ix_(A, A)] + 1e-12 * np.eye(len(A)), u))
+    return 0.5 * np.log(vz / max(post, 1e-20 * vz))
+
+
 def exp3_end_to_end_mi(K, M_eval, B_max, n_inst=20, force=False,
-                       t_range=(20.0, 40.0), flux_range=(0.8, 1.5)):
+                       t_range=(20.0, 40.0), flux_range=(0.8, 1.5), objective="itsnds"):
     """Downstream placement quality under each covariance estimator.
+
+    objective="itsnds" (the paper's figure): every estimator's covariance is handed to
+    Greedy-CMI (greedy_rank1, unit costs) for the ITSNDS objective I(X_A; Z), with Z the
+    mean infected share (uniform weights: every patch has the same population), and each
+    chosen set is scored by I(X_A; Z) under the oracle covariance. The sample covariance
+    of the same M_eval trajectories that G-NCovE reads is a fourth estimator.
+    objective="krause": the earlier version, which chose and scored the sets by the
+    spatial mutual information I(X_A; X_{V \\ A}) of Krause et al.
 
     `t_range` and `flux_range` set the regime the instances are drawn from. Both
     default to the values the cached K=30/40/50 results were produced with, so the
@@ -383,15 +404,18 @@ def exp3_end_to_end_mi(K, M_eval, B_max, n_inst=20, force=False,
     flux scale in [0.5, 2.0] per ncov.py), or this stops being an in-distribution
     comparison and turns into the OOD experiment.
     """
-    print(f"\n── Experiment 3: End-to-End MI Quality / Greedy-CMI Gap ───────────")
+    print(f"\n── Experiment 3: End-to-End MI Quality / Greedy-CMI Gap ({objective}) ───────────")
     print(f"  K = {K},  n_inst = {n_inst},  B_max = {B_max}")
     print(f"  t* ~ U{t_range},  flux ~ U{flux_range}")
 
     tag = ""
     if (t_range, flux_range) != ((20.0, 40.0), (0.8, 1.5)):
         tag = f"_t{t_range[0]:g}-{t_range[1]:g}_f{flux_range[0]:g}-{flux_range[1]:g}"
-    res_path = os.path.join(RESULTS_DIR, f"exp3_mi_K{K}_M{M_eval}_B{B_max}{tag}.pt")
-    
+    stem = "exp3_mi" if objective == "krause" else "exp3_itsnds"
+    res_path = os.path.join(RESULTS_DIR, f"{stem}_K{K}_M{M_eval}_B{B_max}{tag}.pt")
+    w = np.full(K, 1.0 / K)
+    mi_samp_all = {b: [] for b in range(1, B_max + 1)}
+
     if os.path.exists(res_path) and not force:
         print(f"  -> Loading cached MI results from {res_path}...")
         # These caches are this project's own results and hold numpy arrays, which
@@ -400,6 +424,7 @@ def exp3_end_to_end_mi(K, M_eval, B_max, n_inst=20, force=False,
         mi_true_all = data['mi_true_all']
         mi_surr_all = data['mi_surr_all']
         mi_lyap_all = data.get('mi_lyap_all', {b: [] for b in range(1, B_max + 1)}) # Graceful fallback if old cache
+        mi_samp_all = data.get('mi_samp_all', mi_samp_all)
     else:
         try:
             A, adj_t = get_graph(K)
@@ -411,7 +436,9 @@ def exp3_end_to_end_mi(K, M_eval, B_max, n_inst=20, force=False,
         np.random.seed(42)
         t_stars = np.random.uniform(t_range[0], t_range[1], size=n_inst)
         f_scales = np.random.uniform(flux_range[0], flux_range[1], size=n_inst)
-        
+        if objective == "itsnds":
+            torch.manual_seed(42)       # the CLE trajectories; the krause runs left torch unseeded
+
         mi_true_all = {b: [] for b in range(1, B_max + 1)}
         mi_surr_all = {b: [] for b in range(1, B_max + 1)}
         mi_lyap_all = {b: [] for b in range(1, B_max + 1)}
@@ -437,30 +464,51 @@ def exp3_end_to_end_mi(K, M_eval, B_max, n_inst=20, force=False,
             # 3. LYAPUNOV Covariance
             # Temporarily apply the flux scale to A to match conditions for this trial
             A_scaled = A * s_b
-            cov_lyap = lyapunov_covariance(K, A_scaled, t_star=t_b)
+            if objective == "itsnds":
+                # The integrator of the placement experiments, as in Experiment 2. It returns
+                # the covariance of ncov.lyapunov_covariance in a fraction of the time.
+                from synthetic import integrate as lyapunov_integrate
+                X0 = np.zeros(K); X0[[0, min(3, K - 1)]] = 0.02
+                with contextlib.redirect_stdout(io.StringIO()):
+                    _, _, cov_lyap, _, _ = lyapunov_integrate(
+                        K, np.full(K, float(N_POP)), A_scaled * 0.05 * N_POP, BETA, GAMMA, X0, t_b)
+                assert cov_lyap.shape == (K, K)
+            else:
+                cov_lyap = lyapunov_covariance(K, A_scaled, t_star=t_b)
                 
-            # 4. Run Greedy CMI on all three
-            hist_true = greedy_cmi(cov_oracle, B_max)
-            hist_surr = greedy_cmi(cov_surr, B_max)
-            hist_lyap = greedy_cmi(cov_lyap, B_max)
-            
-            # 5. Evaluate ALL sets on the ORACLE ground truth
-            for b in range(1, B_max + 1):
-                mi_true = compute_mi(cov_oracle, hist_true[b-1])
-                mi_surr = compute_mi(cov_oracle, hist_surr[b-1])
-                mi_lyap = compute_mi(cov_oracle, hist_lyap[b-1])
-                
-                mi_true_all[b].append(mi_true)
-                mi_surr_all[b].append(mi_surr)
-                mi_lyap_all[b].append(mi_lyap)
-                
+            if objective == "krause":
+                # 4. Greedy on the spatial MI under all three
+                hist_true = greedy_cmi(cov_oracle, B_max)
+                hist_surr = greedy_cmi(cov_surr, B_max)
+                hist_lyap = greedy_cmi(cov_lyap, B_max)
+
+                # 5. Evaluate ALL sets on the ORACLE ground truth
+                for b in range(1, B_max + 1):
+                    mi_true_all[b].append(compute_mi(cov_oracle, hist_true[b-1]))
+                    mi_surr_all[b].append(compute_mi(cov_oracle, hist_surr[b-1]))
+                    mi_lyap_all[b].append(compute_mi(cov_oracle, hist_lyap[b-1]))
+            else:
+                # 4. Greedy-CMI for I(X_A; Z) under all four estimators (Greedy-CMI
+                # adds nodes in order, so the first b nodes are its set at budget b)
+                cov_samp = np.cov(X_surr.double().cpu().numpy(), rowvar=False)
+                order = {k: list(greedy_rank1(c, w, B_max)) for k, c in
+                         (("true", cov_oracle), ("surr", cov_surr), ("lyap", cov_lyap), ("samp", cov_samp))}
+
+                # 5. Score ALL sets by I(X_A; Z) under the ORACLE covariance
+                for b in range(1, B_max + 1):
+                    for k, store in (("true", mi_true_all), ("surr", mi_surr_all),
+                                     ("lyap", mi_lyap_all), ("samp", mi_samp_all)):
+                        store[b].append(mi_target(cov_oracle, order[k][:b], w))
+
             # UPDATED: Progress logging prints on every iteration now so it doesn't appear frozen
             avg_gap_surr = np.mean([mi_true_all[B_max][i] - mi_surr_all[B_max][i] for i in range(len(mi_true_all[B_max]))])
             avg_gap_lyap = np.mean([mi_true_all[B_max][i] - mi_lyap_all[B_max][i] for i in range(len(mi_true_all[B_max]))])
             print(f"    trial {idx+1:>2}/{n_inst} | mean ΔI_surr={avg_gap_surr:.4f} nats, ΔI_lyap={avg_gap_lyap:.4f} nats", flush=True)
                 
         # Cache the results
-        torch.save({'mi_true_all': mi_true_all, 'mi_surr_all': mi_surr_all, 'mi_lyap_all': mi_lyap_all}, res_path)
+        torch.save({'mi_true_all': mi_true_all, 'mi_surr_all': mi_surr_all, 'mi_lyap_all': mi_lyap_all,
+                    'mi_samp_all': mi_samp_all, 'objective': objective,
+                    't_stars': t_stars, 'f_scales': f_scales}, res_path)
         print(f"  -> Saved MI metrics cache to {res_path}")
             
     # Print Summary Table
@@ -484,7 +532,8 @@ def exp3_end_to_end_mi(K, M_eval, B_max, n_inst=20, force=False,
         plot_y_true.append(m_true)
         plot_y_surr.append(m_surr)
         plot_y_lyap.append(m_lyap)
-        print(f"    {b:>2}      {m_true:.4f}      {m_surr:.4f}      {d_surr:.4f}      {m_lyap:.4f}      {d_lyap:.4f}")
+        print(f"    {b:>2}      {m_true:.4f}      {m_surr:.4f}      {d_surr:.4f}      {m_lyap:.4f}      {d_lyap:.4f}"
+              + (f"   sample {np.mean(mi_samp_all[b]):.4f}" if mi_samp_all[b] else ""))
 
     # Plot
     #
@@ -516,26 +565,40 @@ def exp3_end_to_end_mi(K, M_eval, B_max, n_inst=20, force=False,
     series = [("gncove", np.array([mi_surr_all[b] for b in plot_x]), rf"G-NCovE ($M{{=}}{M_eval}$)")]
     if has_lyap:
         series.append(("lyapunov", np.array([mi_lyap_all[b] for b in plot_x]), "Lyapunov ODE"))
+    if all(mi_samp_all[b] for b in plot_x):
+        series.append(("sample", np.array([mi_samp_all[b] for b in plot_x]), rf"sample cov. ($M{{=}}{M_eval}$)"))
+    # one summary line per estimator, the numbers the appendix text quotes
+    for key, Mx, lab in series:
+        m = Mx.mean(axis=1) / T.mean(axis=1) * 100
+        print(f"  {key}: {m.min():.1f}% to {m.max():.1f}% of the oracle MI (B=1..{B_max}), "
+              f"{m[-1]:.1f}% at B={B_max}")
 
     fig, ax = plt.subplots(figsize=(fs.COL, 2.25))
     ax.axhline(100.0, color=fs.color("oracle"), lw=1.1, ls=(0, (4, 2)), zorder=2)
     ax.text(plot_x[-1], 100.25, r"oracle CLE ($M{=}5000$)", ha="right", va="bottom",
             fontsize=7.4, color=fs.color("oracle"))
-    lows = []
+    lows, highs = [], []
     for key, Mx, lab in series:
         if key in cost:
             sec = cost[key]
             lab += f", {sec:.2f} s" if sec < 1 else f", {sec:.0f} s"
         m, lo, hi = share(Mx)
         lows.append(lo.min())
+        highs.append(hi.max())
         ax.fill_between(plot_x, lo, hi, color=fs.color(key), alpha=0.16, lw=0, zorder=1)
         ax.plot(plot_x, m, **fs.line(key, label=lab))
     ax.set_xlabel(r'Sensor budget $B$')
-    ax.set_ylabel('MI of chosen sensors\n(% of oracle)')
+    ax.set_ylabel('MI of chosen sensors\n(% of oracle)' if objective == "krause"
+                  else '$I(\\mathbf{X}_A; Z)$ of chosen\nsensors (% of oracle)')
     ax.set_xlim(plot_x[0] - 0.4, plot_x[-1] + 0.4)
-    ax.set_ylim(np.floor(min(lows)) - 1.0, 101.6)
+    if objective == "krause":
+        ax.set_ylim(np.floor(min(lows)) - 1.0, 101.6)
+        ax.yaxis.set_major_locator(mticker.MultipleLocator(2))
+    else:
+        lo_y = np.floor(min(lows)) - 1.0
+        ax.set_ylim(lo_y, max(101.6, np.ceil(max(highs)) + 0.6))
+        ax.yaxis.set_major_locator(mticker.MaxNLocator(5, integer=True))
     ax.xaxis.set_major_locator(mticker.MultipleLocator(3))
-    ax.yaxis.set_major_locator(mticker.MultipleLocator(2))
     # Legend above the axes, as in the synthetic MI and MMSE figures. Inside the axes
     # it covered the lower edge of the G-NCovE band.
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False,
@@ -545,7 +608,8 @@ def exp3_end_to_end_mi(K, M_eval, B_max, n_inst=20, force=False,
 
     exp_fig_dir = os.path.join(FIG_DIR, 'exp3')
     os.makedirs(exp_fig_dir, exist_ok=True)
-    plot_path = os.path.join(exp_fig_dir, f'eval_exp3_mi_gap_K{K}.pdf')
+    plot_path = os.path.join(exp_fig_dir, f'eval_exp3_mi_gap_K{K}.pdf' if objective == "krause"
+                             else f'eval_exp3_itsnds_K{K}.pdf')
     plt.savefig(plot_path)
     plt.close()
     print(f"  -> Saved figure to {plot_path}")
@@ -701,6 +765,9 @@ if __name__ == "__main__":
     parser.add_argument("--flux-range", type=float, nargs=2, default=[0.8, 1.5],
                         metavar=("FMIN", "FMAX"),
                         help="Exp 3: mobility scales to draw from (training support is 0.5 to 2.0)")
+    parser.add_argument("--objective", choices=["itsnds", "krause"], default="itsnds",
+                        help="Exp 3: itsnds = Greedy-CMI for I(X_A; Z) (the paper's figure); "
+                             "krause = the earlier greedy on the spatial MI of Krause et al.")
     args = parser.parse_args()
 
     print(f"Running G-NCovE Evaluation Suite (M={args.M})")
@@ -720,7 +787,8 @@ if __name__ == "__main__":
         # We test MI quality on a reasonably sized graph (e.g. 30 if available)
         k_target = 30 if 30 in args.K else args.K[-1]
         exp3_end_to_end_mi(k_target, args.M, args.budget, force=args.force,
-                           t_range=tuple(args.t_range), flux_range=tuple(args.flux_range))
+                           t_range=tuple(args.t_range), flux_range=tuple(args.flux_range),
+                           objective=args.objective)
         
     if 4 in args.exp:
         for k in args.K:

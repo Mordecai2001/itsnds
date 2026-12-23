@@ -79,6 +79,7 @@ _SERIES = {
     "degree":   dict(label="Degree centrality",  color=ORANGE, ls=(0, (1.6, 1.2)), marker="P", lead=False),
     "popw":     dict(label="Population-weighted", color=SKY,   ls=(0, (6, 1.4, 1, 1.4)), marker="X", lead=False),
     "random":   dict(label="Random",             color=GREY,   ls="-",             marker=None, lead=False),
+    "sample":   dict(label="Sample covariance",  color=PURPLE, ls=(0, (4, 1.4, 1, 1.4)), marker="D", lead=False),
 }
 
 LW_LEAD = 2.7      # the line the reader should follow
