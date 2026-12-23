@@ -1,0 +1,65 @@
+{
+  "fred_ga": {
+    "K": 50,
+    "median_daily_outflow_over_N": 0.009545720694429622,
+    "max_daily_outflow_over_N": 0.019023282562682684,
+    "edges": 1224,
+    "density": 0.9991836734693877
+  },
+  "fred_ia": {
+    "K": 50,
+    "median_daily_outflow_over_N": 0.009132615764016385,
+    "max_daily_outflow_over_N": 0.020202768570871516,
+    "edges": 1222,
+    "density": 0.9975510204081632
+  },
+  "fred_tx": {
+    "K": 50,
+    "median_daily_outflow_over_N": 0.0077376470161184575,
+    "max_daily_outflow_over_N": 0.01845112710289282,
+    "edges": 1224,
+    "density": 0.9991836734693877
+  },
+  "facebook_ga": {
+    "K": 50,
+    "median_daily_outflow_over_N": 0.02195572179773849,
+    "max_daily_outflow_over_N": 0.08068671197877907,
+    "edges": 1225,
+    "density": 1.0
+  },
+  "facebook_ia": {
+    "K": 50,
+    "median_daily_outflow_over_N": 0.014235459421112685,
+    "max_daily_outflow_over_N": 0.05050853757503912,
+    "edges": 1225,
+    "density": 1.0
+  },
+  "facebook_tx": {
+    "K": 50,
+    "median_daily_outflow_over_N": 0.021877917567074363,
+    "max_daily_outflow_over_N": 0.08491939143069938,
+    "edges": 1225,
+    "density": 1.0
+  },
+  "facebook_ga_raw_sci": {
+    "K": 50,
+    "median_daily_outflow_over_N": 2.721136633839487,
+    "max_daily_outflow_over_N": 10.000107026867434,
+    "edges": 1225,
+    "density": 1.0
+  },
+  "facebook_ia_raw_sci": {
+    "K": 50,
+    "median_daily_outflow_over_N": 22.7822784433986,
+    "max_daily_outflow_over_N": 80.83332843454235,
+    "edges": 1225,
+    "density": 1.0
+  },
+  "facebook_tx_raw_sci": {
+    "K": 50,
+    "median_daily_outflow_over_N": 0.487283766764272,
+    "max_daily_outflow_over_N": 1.8913976067793725,
+    "edges": 1225,
+    "density": 1.0
+  }
+}

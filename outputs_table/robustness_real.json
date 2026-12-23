@@ -1,0 +1,1634 @@
+{
+ "summary": {
+  "B4": {
+   "greedy_best_or_tied": 90,
+   "configurations": 90
+  },
+  "B8": {
+   "greedy_best_or_tied": 90,
+   "configurations": 90
+  }
+ },
+ "rows": [
+  {
+   "network": "fred_ga",
+   "seed": "paper (lowest degree)",
+   "seed_index": 34,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.0509053430014137,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.9635081497774849,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.354004326509753,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 1.0023440313835645,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "paper (lowest degree)",
+   "seed_index": 34,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.766813407370769,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.5425184204799773,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.0692664649845292,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.7668514753757989,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "paper (lowest degree)",
+   "seed_index": 34,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.5476786174996213,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.3450343455443201,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.8488530946125593,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5903724934777492,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "most populous",
+   "seed_index": 24,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.3329499763908887,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.3329499763908887,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.7227490514114225,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.6783357788041775,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "most populous",
+   "seed_index": 24,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.5545432643965061,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.4860483182394166,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.74513892298173,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.6676361555951781,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "most populous",
+   "seed_index": 24,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.30972950967120744,
+    "best_baseline": "degree",
+    "best_baseline_mi": 0.0625781727013313,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.5350039939318555,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.16027967720760472,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.0011319194450823,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7974904930996856,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.223266311191135,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.8332614539898204,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.55147179202112,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.3309250460388691,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.7950954495028513,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.4048856633848901,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.574327783847235,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5403958306559783,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.8644230295506352,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.6912353560724898,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.0288900442600648,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6962013897365914,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.2958005623058595,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.9492283495027897,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.548137886233249,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.269532340314484,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.80660695240253,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.6237570846790171,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.6032874474366939,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.329628828973031,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.9059980016615935,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.653556387756393,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.8518456888497105,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.5621943397067328,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.209389482743599,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6408333786427143,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.7249084994652752,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5251328275270268,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.0973015185474724,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5743992928524208,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ga",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.8841741574754675,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.7853614018641768,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.19219472166081,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.8647646788230495,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "paper (lowest degree)",
+   "seed_index": 34,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.2263334962811263,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.9543986917028334,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.4896752555418584,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.9765276101540004,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "paper (lowest degree)",
+   "seed_index": 34,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.8374096862589724,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.4231778040474919,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.1166163600295957,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.4480852904381983,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "paper (lowest degree)",
+   "seed_index": 34,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.6412690284710418,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.3729285519664978,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.9688177911758415,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.616684084094843,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "most populous",
+   "seed_index": 37,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.1231476776168943,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.8826760425120703,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.418715522789424,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.1263348439176333,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "most populous",
+   "seed_index": 37,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.3769522238752149,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.2540810953876017,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.6518532294282106,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.6143244875982368,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "most populous",
+   "seed_index": 37,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.41710708026780074,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.32278592285840124,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.7480016432532549,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5839614583436511,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.9255330313822503,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7139784856425128,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.2204876949016763,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7670381644713268,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.6049047589910158,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.4069160516604141,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.9460292938289826,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5223946162364704,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.6902684627827539,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.6692865759756508,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.0053297495178712,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.9777299360907871,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.9228692293284799,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7599801236612806,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.2050161994138604,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.8291405398744254,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.46425915486374225,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.38871567514345445,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.8102402971687788,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5332103560301413,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.5914623578850872,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5683487475307482,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.9215872923656243,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.8380201795294987,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.0085994329573804,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.9882339446832767,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.5318490162592615,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.1880669152355638,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.6046989478991739,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.4888403676506224,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.9734921144098209,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.81918211455323,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_ia",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.6961995136867203,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.547413830217049,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.038169929027796,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.9609894415018475,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "paper (lowest degree)",
+   "seed_index": 35,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.4066767772733053,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7589370323452971,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.6354077204429638,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7860270505012622,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "paper (lowest degree)",
+   "seed_index": 35,
+   "t_star": 30,
+   "B4": {
+    "greedy": 1.1562061857004868,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.44753894656058035,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.3817569997729875,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.47602691190152324,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "paper (lowest degree)",
+   "seed_index": 35,
+   "t_star": 40,
+   "B4": {
+    "greedy": 1.0608960263679543,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.0158046823172335,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.345667495691426,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.1494298972225245,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "most populous",
+   "seed_index": 21,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.1395543973610816,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.05189683420444,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.4821882922827738,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.1826166299758378,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "most populous",
+   "seed_index": 21,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.5659752196392238,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.3748927454746912,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.7649706699782236,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.6491792300769236,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "most populous",
+   "seed_index": 21,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.5844198850077041,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5054897723126667,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.84634366666292,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.7123192122209125,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.8954194403500879,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.5798609647330005,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.390985357133968,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6103813956219261,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.6733035269755065,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5054089202420946,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.1501181397536793,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.8513184361878084,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.8204793026513467,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.6366709656296773,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.2488791044301382,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.0660954160153289,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.1745830361368086,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.39382647360688955,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.5394601134864365,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5050251525748453,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 30,
+   "B4": {
+    "greedy": 1.122614294035894,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.815464487234819,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.438490313937062,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.2481462219156452,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 40,
+   "B4": {
+    "greedy": 1.1613929363637319,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.0022717853622194,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.5901080854184104,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.3322533269939185,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.0673064469517772,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6969707697335649,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.4226470073967603,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.723858723639453,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.720268707203671,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.5705427834270695,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.0143093042445623,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.7086693079420481,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "fred_tx",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.8657993125885549,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.8084270876378757,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.198257765419063,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.0291755957948006,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "paper (lowest degree)",
+   "seed_index": 0,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.5082183237967248,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.49252202818171753,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.6934821294014105,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6277751190487658,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "paper (lowest degree)",
+   "seed_index": 0,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.3237117060645068,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.30674254745795,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.5141323527610574,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.4202461528207427,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "paper (lowest degree)",
+   "seed_index": 0,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.287815352003723,
+    "best_baseline": "random",
+    "best_baseline_mi": 0.16354339880687443,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.49551403999726407,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.3259918884603076,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "most populous",
+   "seed_index": 24,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.0792437854769121,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.0495351743749486,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.2115352054800514,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.1687955710603273,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "most populous",
+   "seed_index": 24,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.17058364703244205,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.11263016237488167,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.3206081578380738,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.24721712884648375,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "most populous",
+   "seed_index": 24,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.2489096657046597,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.17473813038212074,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.4665095851144458,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.3280837924274597,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.6907977438448337,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6794367531703556,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.8617226061319215,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.8351252279824082,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.2649650331925957,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.22453502046677398,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.4112205807121369,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.3384654205190034,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.2225972269968889,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.14475516659417495,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.4178643990840542,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.3030429651689775,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.5815336901507641,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.5815336901507641,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.7811485993678274,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7336204475938478,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.2670126283010136,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.20127364434356557,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.433702076217393,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.33663069622692066,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.2569879647691335,
+    "best_baseline": "degree",
+    "best_baseline_mi": 0.1649841571002067,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.43436833640378775,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.2892076315629555,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.7739196376596561,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6825628651007839,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.0517043912089405,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 1.0027613043088168,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.49915296544749044,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.41386867366648733,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.7089453821482484,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6273781701096328,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ga",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.30835710658402066,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.16556297178685153,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.5054437066183957,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.326124590324081,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "paper (lowest degree)",
+   "seed_index": 0,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.5782067103763125,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.5552989045557541,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.7978923049239864,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7029920400107881,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "paper (lowest degree)",
+   "seed_index": 0,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.3101886935789883,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.20288476687783646,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.5114518872371551,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.34116167797448155,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "paper (lowest degree)",
+   "seed_index": 0,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.30862794376768515,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.23892167144309606,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.4852274831486867,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.4364926786138428,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "most populous",
+   "seed_index": 37,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.4542335767613492,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 1.3626066525931337,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.6129931802082689,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 1.454095057310403,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "most populous",
+   "seed_index": 37,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.20206883469833434,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.0950881072842881,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.3351567589817413,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.204029499880009,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "most populous",
+   "seed_index": 37,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.1818061243767113,
+    "best_baseline": "degree",
+    "best_baseline_mi": 0.11486941559798977,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.3368549527499227,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.2198679319639095,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.6932348882758013,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6932348882758013,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.9029816881171621,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.8874441991446025,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.31980765950282763,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.2961163348821854,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.4814660302972926,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.4583585596338717,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.21304763343154673,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.16604079854848,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.40675953292762956,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.3016943576839562,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.7200224819284847,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7200224819284847,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.9396218453938535,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.9344759710850428,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.33670210565110253,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.33670210565110253,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.5280673775264417,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.5021886090328548,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.22299578306377202,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.1688515097601678,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.396532780864834,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.2820600198715842,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.3114671172068741,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 1.274219009440012,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.4755104392823228,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 1.4320942354079016,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.2501915766814166,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.24409998827768595,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.4051396048833519,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.32633463979788985,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_ia",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.19998705112363144,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.1283066371603227,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.3646534331270027,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.26239471368906386,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "paper (lowest degree)",
+   "seed_index": 0,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.5143100896745423,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.43943986148716946,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.6836636711888175,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6194448047223765,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "paper (lowest degree)",
+   "seed_index": 0,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.3316408716417591,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.2289271089712365,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.49959277735925417,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.39542237303949024,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "paper (lowest degree)",
+   "seed_index": 0,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.2775114618479841,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.16782813588880008,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.4509495312502876,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.3183800178357634,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "most populous",
+   "seed_index": 21,
+   "t_star": 20,
+   "B4": {
+    "greedy": 1.5703549133986163,
+    "best_baseline": "pop",
+    "best_baseline_mi": 1.4175646044192847,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 1.7974568693926034,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 1.5577926540208389,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "most populous",
+   "seed_index": 21,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.23116728602548856,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.10110995891637993,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.4296540071608123,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.19646188998500155,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "most populous",
+   "seed_index": 21,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.22769773139004784,
+    "best_baseline": "random",
+    "best_baseline_mi": 0.11525011189293206,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.3794361591421648,
+    "best_baseline": "random",
+    "best_baseline_mi": 0.2135998258904647,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.5433091922596668,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.4745380347931064,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.6711933811909642,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.5996860121449059,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.20900747099344624,
+    "best_baseline": "degree",
+    "best_baseline_mi": 0.14127838304805457,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.3562710643456016,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.24518721150610032,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "random 0",
+   "seed_index": 31,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.23740218682255107,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.16902038589449697,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.4405112536192273,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.361659422727963,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.582496720346793,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.5802532140670924,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.8078157640797609,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7166319061908673,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.37027420350680845,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.3015076151256628,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.581444728751272,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.4180778872942146,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "random 1",
+   "seed_index": 25,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.3577433631386755,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.21434254551625478,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.5975278202160795,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.4628111812376398,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 20,
+   "B4": {
+    "greedy": 0.6101981169413934,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.6071561210648698,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.7577824669892808,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.7472220295720742,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 30,
+   "B4": {
+    "greedy": 0.23033447521580605,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.18752419405417153,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.38303477114719847,
+    "best_baseline": "highvar",
+    "best_baseline_mi": 0.2890530458364234,
+    "greedy_best_or_tied": true
+   }
+  },
+  {
+   "network": "facebook_tx",
+   "seed": "random 2",
+   "seed_index": 40,
+   "t_star": 40,
+   "B4": {
+    "greedy": 0.2583458914322495,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.20168071962780434,
+    "greedy_best_or_tied": true
+   },
+   "B8": {
+    "greedy": 0.477577483922412,
+    "best_baseline": "pop",
+    "best_baseline_mi": 0.4093502926739711,
+    "greedy_best_or_tied": true
+   }
+  }
+ ]
+}

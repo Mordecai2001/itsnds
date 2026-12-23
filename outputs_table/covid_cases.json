@@ -1,0 +1,878 @@
+{
+  "GA": {
+    "K": 50,
+    "train_days": 365,
+    "test_days": 365,
+    "mi": {
+      "4": {
+        "greedy": 2.442756296294656,
+        "highvar": 1.3387379361382472,
+        "degree": 2.0432708995614086,
+        "between": 2.0432708995614086,
+        "krause": 2.7450791935631704,
+        "pop": 1.8565748532269788,
+        "greedy_model": 2.4191023788013006,
+        "random": 2.129079673076328
+      },
+      "8": {
+        "greedy": 3.3649397572028854,
+        "highvar": 2.304598538576217,
+        "degree": 2.3638420341446187,
+        "between": 2.3638420341446187,
+        "krause": 3.120596688222353,
+        "pop": 3.09902797955247,
+        "greedy_model": 3.2638752999634026,
+        "random": 2.839122634550064
+      }
+    },
+    "nmse_refit": {
+      "4": {
+        "greedy": 0.044354684690238226,
+        "highvar": 0.12340579700575581,
+        "degree": 0.0655157062451318,
+        "between": 0.0655157062451318,
+        "krause": 0.009822091389048208,
+        "pop": 0.05838177046766662,
+        "greedy_model": 0.049328313004012574,
+        "random": 0.07682795892095946
+      },
+      "8": {
+        "greedy": 0.013399758431863558,
+        "highvar": 0.1149275719238654,
+        "degree": 0.05372664595869214,
+        "between": 0.05372664595869214,
+        "krause": 0.0036521746768485392,
+        "pop": 0.042207588290459626,
+        "greedy_model": 0.05082056039824694,
+        "random": 0.034087493520223514
+      }
+    },
+    "sets": {
+      "4": {
+        "greedy": [
+          "Cobb",
+          "Gwinnett",
+          "Gordon",
+          "Coffee"
+        ],
+        "highvar": [
+          "Whitfield",
+          "Jackson",
+          "Laurens",
+          "Polk"
+        ],
+        "degree": [
+          "Baldwin",
+          "Barrow",
+          "Bartow",
+          "Bibb"
+        ],
+        "between": [
+          "Baldwin",
+          "Barrow",
+          "Bartow",
+          "Bibb"
+        ],
+        "krause": [
+          "Cobb",
+          "Coweta",
+          "Chatham",
+          "Habersham"
+        ],
+        "pop": [
+          "Fulton",
+          "Gwinnett",
+          "Cobb",
+          "DeKalb"
+        ],
+        "greedy_model": [
+          "Chatham",
+          "Fulton",
+          "Glynn",
+          "Cobb"
+        ]
+      },
+      "8": {
+        "greedy": [
+          "Cobb",
+          "Gwinnett",
+          "Gordon",
+          "Coffee",
+          "Effingham",
+          "Henry",
+          "Richmond",
+          "Bulloch"
+        ],
+        "highvar": [
+          "Whitfield",
+          "Jackson",
+          "Laurens",
+          "Polk",
+          "Bartow",
+          "Walton",
+          "Oconee",
+          "Coffee"
+        ],
+        "degree": [
+          "Baldwin",
+          "Barrow",
+          "Bartow",
+          "Bibb",
+          "Bulloch",
+          "Camden",
+          "Carroll",
+          "Catoosa"
+        ],
+        "between": [
+          "Baldwin",
+          "Barrow",
+          "Bartow",
+          "Bibb",
+          "Bulloch",
+          "Camden",
+          "Carroll",
+          "Catoosa"
+        ],
+        "krause": [
+          "Cobb",
+          "Coweta",
+          "Chatham",
+          "Habersham",
+          "Baldwin",
+          "Forsyth",
+          "Oconee",
+          "Gwinnett"
+        ],
+        "pop": [
+          "Fulton",
+          "Gwinnett",
+          "Cobb",
+          "DeKalb",
+          "Clayton",
+          "Chatham",
+          "Cherokee",
+          "Forsyth"
+        ],
+        "greedy_model": [
+          "Chatham",
+          "Fulton",
+          "Glynn",
+          "Cobb",
+          "Richmond",
+          "Gwinnett",
+          "Bulloch",
+          "DeKalb"
+        ]
+      }
+    },
+    "rolling": {
+      "queries": 42,
+      "mi_mean": {
+        "4": {
+          "greedy": 2.577537181465024,
+          "highvar": 1.5613961765620783,
+          "degree": 1.865281818819256,
+          "between": 1.865281818819256,
+          "krause": 2.4411543717872894,
+          "pop": 2.5708891622755066,
+          "greedy_model": 2.6299290819453867,
+          "greedy_model_now": 2.5350230594028877,
+          "random": 2.041764836778716
+        },
+        "8": {
+          "greedy": 3.2446187785987233,
+          "highvar": 2.13202763684304,
+          "degree": 2.4892368019104945,
+          "between": 2.4892368019104945,
+          "krause": 3.172852724639036,
+          "pop": 3.455042795560744,
+          "greedy_model": 3.3810730026123186,
+          "greedy_model_now": 3.381790650864204,
+          "random": 2.8889211200234133
+        }
+      },
+      "mi_median": {
+        "4": {
+          "greedy": 2.4402863950268947,
+          "highvar": 1.6210963683691095,
+          "degree": 2.06557535404558,
+          "between": 2.06557535404558,
+          "krause": 2.4163104230780657,
+          "pop": 2.5645594763966466,
+          "greedy_model": 2.5603308935186635,
+          "greedy_model_now": 2.4898970060452625,
+          "random": 2.1048096829845684
+        },
+        "8": {
+          "greedy": 3.099353271944371,
+          "highvar": 2.049955223372157,
+          "degree": 2.62018695260093,
+          "between": 2.62018695260093,
+          "krause": 3.0681815721188452,
+          "pop": 3.265584124875616,
+          "greedy_model": 3.2912620980785814,
+          "greedy_model_now": 3.306188747512855,
+          "random": 2.8679040271080485
+        }
+      },
+      "nmse_refit_mean": {
+        "4": {
+          "greedy": 0.2507333459817213,
+          "highvar": 2.215260624908624,
+          "degree": 0.47689744347280827,
+          "between": 0.47689744347280827,
+          "krause": 0.3462716399112804,
+          "pop": 0.4157096475800281,
+          "greedy_model": 0.32817720309839077,
+          "greedy_model_now": 0.5016696424645053,
+          "random": 0.6456609977206289
+        },
+        "8": {
+          "greedy": 0.09360324211218932,
+          "highvar": 1.126014726405638,
+          "degree": 0.45513085221340077,
+          "between": 0.45513085221340077,
+          "krause": 0.15119547436887398,
+          "pop": 0.19537874218804419,
+          "greedy_model": 0.16107627177054457,
+          "greedy_model_now": 0.28749611045774415,
+          "random": 0.31943284777605263
+        }
+      },
+      "nmse_refit_median": {
+        "4": {
+          "greedy": 0.08263957956777526,
+          "highvar": 1.0354308888519559,
+          "degree": 0.22866322422216706,
+          "between": 0.22866322422216706,
+          "krause": 0.10757647958632957,
+          "pop": 0.22040256532402083,
+          "greedy_model": 0.1714395416058795,
+          "greedy_model_now": 0.2864373615647342,
+          "random": 0.4334949245347434
+        },
+        "8": {
+          "greedy": 0.07241525876571729,
+          "highvar": 0.5202541675882484,
+          "degree": 0.14529502288076457,
+          "between": 0.14529502288076457,
+          "krause": 0.04830076684201745,
+          "pop": 0.09502161554394845,
+          "greedy_model": 0.04768938908574136,
+          "greedy_model_now": 0.09921980990526694,
+          "random": 0.21845900702808946
+        }
+      },
+      "model_win_share_refit": {
+        "4": {
+          "greedy": 0.40476190476190477,
+          "highvar": 0.9523809523809523,
+          "degree": 0.5714285714285714,
+          "between": 0.5714285714285714,
+          "krause": 0.40476190476190477,
+          "pop": 0.5238095238095238,
+          "greedy_model_now": 0.5952380952380952,
+          "random": 0.8809523809523809
+        },
+        "8": {
+          "greedy": 0.5238095238095238,
+          "highvar": 0.9523809523809523,
+          "degree": 0.8809523809523809,
+          "between": 0.8809523809523809,
+          "krause": 0.5,
+          "pop": 0.7142857142857143,
+          "greedy_model_now": 0.8571428571428571,
+          "random": 0.9285714285714286
+        }
+      },
+      "greedy_best_share": {
+        "4": 0.21428571428571427,
+        "8": 0.11904761904761904
+      }
+    }
+  },
+  "IA": {
+    "K": 50,
+    "train_days": 365,
+    "test_days": 365,
+    "mi": {
+      "4": {
+        "greedy": 2.2895204852915514,
+        "highvar": 1.7995546362225732,
+        "degree": 1.8343722134593445,
+        "between": 1.8343722134593445,
+        "krause": 2.6474944338368047,
+        "pop": 2.227938393590304,
+        "greedy_model": 2.6755772998170917,
+        "random": 1.8924135087686733
+      },
+      "8": {
+        "greedy": 3.4321108803065172,
+        "highvar": 1.9731920025841094,
+        "degree": 2.3652276439697055,
+        "between": 2.3652276439697055,
+        "krause": 2.978209625713438,
+        "pop": 3.035046222748491,
+        "greedy_model": 2.963897416254418,
+        "random": 2.443849762229216
+      }
+    },
+    "nmse_refit": {
+      "4": {
+        "greedy": 0.02125295138199337,
+        "highvar": 0.2520100640421789,
+        "degree": 0.0703485663545701,
+        "between": 0.0703485663545701,
+        "krause": 0.05268195361082024,
+        "pop": 0.05722103610822302,
+        "greedy_model": 0.10199029334493036,
+        "random": 0.09848973403656801
+      },
+      "8": {
+        "greedy": 0.009596910770073016,
+        "highvar": 0.20211892728619685,
+        "degree": 0.07692604789991635,
+        "between": 0.07692604789991635,
+        "krause": 0.02172500469687359,
+        "pop": 0.04631478644071889,
+        "greedy_model": 0.06072789414065671,
+        "random": 0.04933039666132801
+      }
+    },
+    "sets": {
+      "4": {
+        "greedy": [
+          "Buchanan",
+          "Polk",
+          "Carroll",
+          "Plymouth"
+        ],
+        "highvar": [
+          "Jones",
+          "Buena Vista",
+          "Henry",
+          "Webster"
+        ],
+        "degree": [
+          "Black Hawk",
+          "Boone",
+          "Bremer",
+          "Buchanan"
+        ],
+        "between": [
+          "Black Hawk",
+          "Boone",
+          "Bremer",
+          "Buchanan"
+        ],
+        "krause": [
+          "Polk",
+          "Sioux",
+          "Linn",
+          "Pottawattamie"
+        ],
+        "pop": [
+          "Polk",
+          "Linn",
+          "Scott",
+          "Johnson"
+        ],
+        "greedy_model": [
+          "Pottawattamie",
+          "Polk",
+          "Woodbury",
+          "Linn"
+        ]
+      },
+      "8": {
+        "greedy": [
+          "Buchanan",
+          "Polk",
+          "Carroll",
+          "Plymouth",
+          "Linn",
+          "Scott",
+          "Henry",
+          "Story"
+        ],
+        "highvar": [
+          "Jones",
+          "Buena Vista",
+          "Henry",
+          "Webster",
+          "Bremer",
+          "Cerro Gordo",
+          "Carroll",
+          "Mills"
+        ],
+        "degree": [
+          "Black Hawk",
+          "Boone",
+          "Bremer",
+          "Buchanan",
+          "Buena Vista",
+          "Carroll",
+          "Cerro Gordo",
+          "Clay"
+        ],
+        "between": [
+          "Black Hawk",
+          "Boone",
+          "Bremer",
+          "Buchanan",
+          "Buena Vista",
+          "Carroll",
+          "Cerro Gordo",
+          "Clay"
+        ],
+        "krause": [
+          "Polk",
+          "Sioux",
+          "Linn",
+          "Pottawattamie",
+          "Johnson",
+          "Marion",
+          "Scott",
+          "Clayton"
+        ],
+        "pop": [
+          "Polk",
+          "Linn",
+          "Scott",
+          "Johnson",
+          "Black Hawk",
+          "Woodbury",
+          "Dubuque",
+          "Story"
+        ],
+        "greedy_model": [
+          "Pottawattamie",
+          "Polk",
+          "Woodbury",
+          "Linn",
+          "Black Hawk",
+          "Story",
+          "Carroll",
+          "Johnson"
+        ]
+      }
+    },
+    "rolling": {
+      "queries": 42,
+      "mi_mean": {
+        "4": {
+          "greedy": 2.3902185627764503,
+          "highvar": 1.544125293904381,
+          "degree": 1.6094586679950618,
+          "between": 1.6094586679950618,
+          "krause": 2.1197872369212325,
+          "pop": 2.6062599468371626,
+          "greedy_model": 2.590712966809854,
+          "greedy_model_now": 2.5326170793244693,
+          "random": 1.72013054020608
+        },
+        "8": {
+          "greedy": 9.289047388388662,
+          "highvar": 8.239053417186923,
+          "degree": 8.268890931720012,
+          "between": 8.268890931720012,
+          "krause": 9.21041838383272,
+          "pop": 8.623473868150743,
+          "greedy_model": 8.997229552762636,
+          "greedy_model_now": 8.90881775445336,
+          "random": 8.438455353926797
+        }
+      },
+      "mi_median": {
+        "4": {
+          "greedy": 2.4251528732310663,
+          "highvar": 1.6201190450426437,
+          "degree": 1.7346038450283308,
+          "between": 1.7346038450283308,
+          "krause": 2.08107245629677,
+          "pop": 2.4814411586396465,
+          "greedy_model": 2.5826134087901096,
+          "greedy_model_now": 2.389587752326274,
+          "random": 1.7142104437342147
+        },
+        "8": {
+          "greedy": 3.756037828356571,
+          "highvar": 2.733678739953508,
+          "degree": 3.1105750049100482,
+          "between": 3.1105750049100482,
+          "krause": 3.531369570737442,
+          "pop": 3.764211221290919,
+          "greedy_model": 3.6614341991580046,
+          "greedy_model_now": 4.28027661421023,
+          "random": 2.960072659270764
+        }
+      },
+      "nmse_refit_mean": {
+        "4": {
+          "greedy": 0.5428951838026087,
+          "highvar": 3.340117124665179,
+          "degree": 2.062631302639216,
+          "between": 2.062631302639216,
+          "krause": 0.9988488099457219,
+          "pop": 1.2425844094441894,
+          "greedy_model": 0.28111108625280196,
+          "greedy_model_now": 1.2965352415918485,
+          "random": 1.7256914755797148
+        },
+        "8": {
+          "greedy": 0.19273067833834928,
+          "highvar": 1.9141040396974263,
+          "degree": 1.2935166472304764,
+          "between": 1.2935166472304764,
+          "krause": 0.461585262194977,
+          "pop": 0.314305972229559,
+          "greedy_model": 0.18142991440411643,
+          "greedy_model_now": 0.4346512286654183,
+          "random": 0.9399487763218591
+        }
+      },
+      "nmse_refit_median": {
+        "4": {
+          "greedy": 0.12963112955778044,
+          "highvar": 1.6608319477617064,
+          "degree": 0.6698900578685625,
+          "between": 0.6698900578685625,
+          "krause": 0.3334055647616706,
+          "pop": 0.2950190737758839,
+          "greedy_model": 0.11275045239205847,
+          "greedy_model_now": 0.27954230804624863,
+          "random": 0.9044237088868332
+        },
+        "8": {
+          "greedy": 0.11647212611782135,
+          "highvar": 0.8399069364855493,
+          "degree": 0.3007707537475896,
+          "between": 0.3007707537475896,
+          "krause": 0.17486092623567262,
+          "pop": 0.07625442451875877,
+          "greedy_model": 0.08386705904934166,
+          "greedy_model_now": 0.16287171610408585,
+          "random": 0.5539917118074664
+        }
+      },
+      "model_win_share_refit": {
+        "4": {
+          "greedy": 0.5952380952380952,
+          "highvar": 1.0,
+          "degree": 0.9523809523809523,
+          "between": 0.9523809523809523,
+          "krause": 0.7142857142857143,
+          "pop": 0.8095238095238095,
+          "greedy_model_now": 0.7142857142857143,
+          "random": 1.0
+        },
+        "8": {
+          "greedy": 0.5238095238095238,
+          "highvar": 0.9047619047619048,
+          "degree": 0.8095238095238095,
+          "between": 0.8095238095238095,
+          "krause": 0.7380952380952381,
+          "pop": 0.6190476190476191,
+          "greedy_model_now": 0.7380952380952381,
+          "random": 0.8571428571428571
+        }
+      },
+      "greedy_best_share": {
+        "4": 0.11904761904761904,
+        "8": 0.2619047619047619
+      }
+    }
+  },
+  "TX": {
+    "K": 50,
+    "train_days": 365,
+    "test_days": 365,
+    "mi": {
+      "4": {
+        "greedy": 2.256037056469969,
+        "highvar": 1.669710572621439,
+        "degree": 1.6955658135213112,
+        "between": 1.6955658135213112,
+        "krause": 1.6721885819695608,
+        "pop": 2.6794332018731994,
+        "greedy_model": 2.0504437298557865,
+        "random": 1.7474048253031265
+      },
+      "8": {
+        "greedy": 2.9600379768626532,
+        "highvar": 1.8208678413976602,
+        "degree": 2.4650630879477196,
+        "between": 2.4650630879477196,
+        "krause": 2.0938674439644025,
+        "pop": 2.9198154708701085,
+        "greedy_model": 3.1404347448456185,
+        "random": 2.2520687773483035
+      }
+    },
+    "nmse_refit": {
+      "4": {
+        "greedy": 0.04240576619334729,
+        "highvar": 0.187968365357119,
+        "degree": 0.07563630759456838,
+        "between": 0.07563630759456838,
+        "krause": 0.06589117851708036,
+        "pop": 0.02537135611733915,
+        "greedy_model": 0.04512154726901505,
+        "random": 0.1237730345540568
+      },
+      "8": {
+        "greedy": 0.004153967711974767,
+        "highvar": 0.1829680706474241,
+        "degree": 0.04297991640167681,
+        "between": 0.04297991640167681,
+        "krause": 0.06614138150108079,
+        "pop": 0.00972275589244681,
+        "greedy_model": 0.012931566079824531,
+        "random": 0.061910785676835445
+      }
+    },
+    "sets": {
+      "4": {
+        "greedy": [
+          "Tarrant",
+          "Dallas",
+          "Ector",
+          "Harris"
+        ],
+        "highvar": [
+          "Coryell",
+          "Bastrop",
+          "Webb",
+          "Lubbock"
+        ],
+        "degree": [
+          "Angelina",
+          "Bastrop",
+          "Bell",
+          "Bexar"
+        ],
+        "between": [
+          "Angelina",
+          "Bastrop",
+          "Bell",
+          "Bexar"
+        ],
+        "krause": [
+          "Kaufman",
+          "Bastrop",
+          "Nueces",
+          "Randall"
+        ],
+        "pop": [
+          "Harris",
+          "Dallas",
+          "Tarrant",
+          "Bexar"
+        ],
+        "greedy_model": [
+          "Harris",
+          "Jefferson",
+          "Dallas",
+          "Travis"
+        ]
+      },
+      "8": {
+        "greedy": [
+          "Tarrant",
+          "Dallas",
+          "Ector",
+          "Harris",
+          "Bexar",
+          "El Paso",
+          "Comal",
+          "Montgomery"
+        ],
+        "highvar": [
+          "Coryell",
+          "Bastrop",
+          "Webb",
+          "Lubbock",
+          "Potter",
+          "Cameron",
+          "Midland",
+          "Rockwall"
+        ],
+        "degree": [
+          "Angelina",
+          "Bastrop",
+          "Bell",
+          "Bexar",
+          "Bowie",
+          "Brazoria",
+          "Brazos",
+          "Cameron"
+        ],
+        "between": [
+          "Angelina",
+          "Bastrop",
+          "Bell",
+          "Bexar",
+          "Bowie",
+          "Brazoria",
+          "Brazos",
+          "Cameron"
+        ],
+        "krause": [
+          "Kaufman",
+          "Bastrop",
+          "Nueces",
+          "Randall",
+          "Smith",
+          "Grayson",
+          "McLennan",
+          "Montgomery"
+        ],
+        "pop": [
+          "Harris",
+          "Dallas",
+          "Tarrant",
+          "Bexar",
+          "Travis",
+          "Collin",
+          "Denton",
+          "Hidalgo"
+        ],
+        "greedy_model": [
+          "Harris",
+          "Jefferson",
+          "Dallas",
+          "Travis",
+          "Bexar",
+          "Brazos",
+          "Tarrant",
+          "Montgomery"
+        ]
+      }
+    },
+    "rolling": {
+      "queries": 42,
+      "mi_mean": {
+        "4": {
+          "greedy": 1.7711942816026722,
+          "highvar": 1.1852162032983682,
+          "degree": 1.3833739643851766,
+          "between": 1.3833739643851766,
+          "krause": 1.5382626435338487,
+          "pop": 1.916340486487707,
+          "greedy_model": 1.98770136711325,
+          "greedy_model_now": 1.9485244072882582,
+          "random": 1.4602811292545381
+        },
+        "8": {
+          "greedy": 2.337089440237322,
+          "highvar": 1.7257887071109455,
+          "degree": 2.003991298305542,
+          "between": 2.003991298305542,
+          "krause": 2.0017335577630178,
+          "pop": 2.6863443954735935,
+          "greedy_model": 2.6283072340354354,
+          "greedy_model_now": 2.6404775361903083,
+          "random": 1.9571391906436535
+        }
+      },
+      "mi_median": {
+        "4": {
+          "greedy": 1.6448874291346114,
+          "highvar": 1.2053833737820614,
+          "degree": 1.4923361793858159,
+          "between": 1.4923361793858159,
+          "krause": 1.6974499404884142,
+          "pop": 1.9218146362059048,
+          "greedy_model": 2.055547032133676,
+          "greedy_model_now": 1.8555539094745552,
+          "random": 1.4070333895890519
+        },
+        "8": {
+          "greedy": 2.2351352936538738,
+          "highvar": 1.7087883995136761,
+          "degree": 1.8757237138846605,
+          "between": 1.8757237138846605,
+          "krause": 1.9700807387013382,
+          "pop": 2.5830328978399364,
+          "greedy_model": 2.5445411504360824,
+          "greedy_model_now": 2.516978336466783,
+          "random": 1.9645724462961978
+        }
+      },
+      "nmse_refit_mean": {
+        "4": {
+          "greedy": 0.7167736525670027,
+          "highvar": 6.694345699900064,
+          "degree": 11.478480528083319,
+          "between": 11.478480528083319,
+          "krause": 8.98220603469037,
+          "pop": 0.39251865772712113,
+          "greedy_model": 9.422938654520506,
+          "greedy_model_now": 2.1106042501786697,
+          "random": 4.2836015064092985
+        },
+        "8": {
+          "greedy": 0.38245740205905543,
+          "highvar": 2.947516708318215,
+          "degree": 4.883984723777983,
+          "between": 4.883984723777983,
+          "krause": 2.6952727096396814,
+          "pop": 1.104366273361416,
+          "greedy_model": 0.764123215520496,
+          "greedy_model_now": 0.927487864579341,
+          "random": 2.417533083557695
+        }
+      },
+      "nmse_refit_median": {
+        "4": {
+          "greedy": 0.18953281152165652,
+          "highvar": 1.9224565035991983,
+          "degree": 1.164685073156552,
+          "between": 1.164685073156552,
+          "krause": 0.5985860263410763,
+          "pop": 0.09198662673142538,
+          "greedy_model": 0.22807793302744578,
+          "greedy_model_now": 0.2823744288439546,
+          "random": 1.3908566649191716
+        },
+        "8": {
+          "greedy": 0.164169869148254,
+          "highvar": 1.1514738173192338,
+          "degree": 0.8913925859218781,
+          "between": 0.8913925859218781,
+          "krause": 0.4854524168755161,
+          "pop": 0.1651404192550741,
+          "greedy_model": 0.12152708157353109,
+          "greedy_model_now": 0.16463190309373177,
+          "random": 0.9253323361134991
+        }
+      },
+      "model_win_share_refit": {
+        "4": {
+          "greedy": 0.5238095238095238,
+          "highvar": 0.8571428571428571,
+          "degree": 0.8095238095238095,
+          "between": 0.8095238095238095,
+          "krause": 0.6190476190476191,
+          "pop": 0.30952380952380953,
+          "greedy_model_now": 0.5952380952380952,
+          "random": 0.9047619047619048
+        },
+        "8": {
+          "greedy": 0.42857142857142855,
+          "highvar": 0.8809523809523809,
+          "degree": 0.9047619047619048,
+          "between": 0.9047619047619048,
+          "krause": 0.8809523809523809,
+          "pop": 0.7142857142857143,
+          "greedy_model_now": 0.6666666666666666,
+          "random": 0.9523809523809523
+        }
+      },
+      "greedy_best_share": {
+        "4": 0.047619047619047616,
+        "8": 0.09523809523809523
+      }
+    }
+  }
+}

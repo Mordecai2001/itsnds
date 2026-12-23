@@ -1,0 +1,40 @@
+{
+  "SIR synthetic": {
+    "best_swap_gain": 0.004362300647727579,
+    "swap_optimal": false
+  },
+  "SIR GA facebook": {
+    "best_swap_gain": 0.008247554451279893,
+    "swap_optimal": false
+  },
+  "SIR GA fred": {
+    "best_swap_gain": 0.0,
+    "swap_optimal": true
+  },
+  "SIR IA facebook": {
+    "best_swap_gain": 0.005616708963502415,
+    "swap_optimal": false
+  },
+  "SIR IA fred": {
+    "best_swap_gain": 0.0,
+    "swap_optimal": true
+  },
+  "SIR TX facebook": {
+    "best_swap_gain": 0.0,
+    "swap_optimal": true
+  },
+  "SIR TX fred": {
+    "best_swap_gain": 0.0,
+    "swap_optimal": true
+  },
+  "Lotka-Volterra": {
+    "best_swap_gain": 0.0,
+    "swap_optimal": true
+  },
+  "Lakes": {
+    "days": 50,
+    "swap_optimal_days": 9,
+    "max_gain": 0.0066769146100758014,
+    "median_gain": 0.0006195076109213327
+  }
+}

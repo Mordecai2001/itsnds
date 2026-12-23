@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/co-est2019-alldata.csv
+LAKES/heldout/data/
+SYNTHETIC/SEIR/output_ncov/data/
+SYNTHETIC/LV/output_lv_gncove/data/
+LAKES/output_lakes/models/
+*_run.log
