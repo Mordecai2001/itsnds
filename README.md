@@ -2,7 +2,11 @@
 
 Rares-Mihail Neagu and Bijaya Adhikari, University of Iowa
 
-Code and results for the AAMAS 2027 paper of the same title. Python 3.10+, with numpy, scipy,
+Code and results for the AAMAS 2027 paper of the same title. The full version of the paper, with
+all appendices, is [`itsnds_full_version.pdf`](itsnds_full_version.pdf). The appendix letters and
+table numbers below refer to it.
+
+The code needs Python 3.10+, with numpy, scipy,
 pandas, networkx, matplotlib, scikit-learn, requests and PyTorch. `SYNTHETIC/LV/synthetic_lv.py`
 also imports `scienceplots`, and `LAKES/make_lake_csv_from_lakebed.py` needs `pyarrow`.
 
@@ -165,5 +169,6 @@ agent-based runs, by 0.007 on average and at most 0.04 in the share of Var(Z) le
 
 ## License
 
-The code is released under the MIT License (see `LICENSE`). The data files keep the licenses of
+The code is released under the MIT License (see `LICENSE`). The paper,
+`itsnds_full_version.pdf`, is licensed under CC BY 4.0. The data files keep the licenses of
 their sources, listed above.
